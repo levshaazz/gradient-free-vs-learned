@@ -1,0 +1,17 @@
+{
+  "summary_saved": true,
+  "n_significant_pairs": 82,
+  "avg_ranks": {
+    "BPE": 3.83,
+    "EEGNet": 2.0,
+    "PSD": 4.0,
+    "SSVEP_FFT": 6.0,
+    "Unigram": 3.67,
+    "VQ-VAE": 3.83,
+    "WordPiece": 4.67
+  },
+  "friedman_chi2": 11.0714,
+  "friedman_p": 0.086194,
+  "nemenyi_cd": 3.678,
+  "cd_diagram_saved": "C:\\Users\\user\\Desktop\\Science\\BPE-EEG\\BPE-EEG\\Gradient-Free-vs-Learned\\results\\plots\\fig6_critical_difference.png"
+}

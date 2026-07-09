@@ -1,0 +1,278 @@
+[
+  {
+    "step": 1,
+    "pair": [
+      0,
+      0
+    ],
+    "new_id": 64,
+    "pair_count": 46868,
+    "total_tokens": 415636,
+    "compression": 1.0586,
+    "elapsed_s": 0.11
+  },
+  {
+    "step": 10,
+    "pair": [
+      46,
+      46
+    ],
+    "new_id": 73,
+    "pair_count": 9089,
+    "total_tokens": 345680,
+    "compression": 1.2729,
+    "elapsed_s": 0.45
+  },
+  {
+    "step": 19,
+    "pair": [
+      43,
+      43
+    ],
+    "new_id": 82,
+    "pair_count": 7870,
+    "total_tokens": 303602,
+    "compression": 1.4493,
+    "elapsed_s": 0.61
+  },
+  {
+    "step": 28,
+    "pair": [
+      8,
+      8
+    ],
+    "new_id": 91,
+    "pair_count": 5682,
+    "total_tokens": 268265,
+    "compression": 1.6402,
+    "elapsed_s": 0.76
+  },
+  {
+    "step": 37,
+    "pair": [
+      69,
+      69
+    ],
+    "new_id": 100,
+    "pair_count": 4069,
+    "total_tokens": 243450,
+    "compression": 1.8074,
+    "elapsed_s": 0.87
+  },
+  {
+    "step": 46,
+    "pair": [
+      75,
+      75
+    ],
+    "new_id": 109,
+    "pair_count": 3141,
+    "total_tokens": 224861,
+    "compression": 1.9568,
+    "elapsed_s": 0.95
+  },
+  {
+    "step": 55,
+    "pair": [
+      2,
+      2
+    ],
+    "new_id": 118,
+    "pair_count": 2680,
+    "total_tokens": 208873,
+    "compression": 2.1065,
+    "elapsed_s": 1.02
+  },
+  {
+    "step": 64,
+    "pair": [
+      31,
+      31
+    ],
+    "new_id": 127,
+    "pair_count": 2240,
+    "total_tokens": 195528,
+    "compression": 2.2503,
+    "elapsed_s": 1.08
+  },
+  {
+    "step": 73,
+    "pair": [
+      93,
+      93
+    ],
+    "new_id": 136,
+    "pair_count": 1813,
+    "total_tokens": 184217,
+    "compression": 2.3885,
+    "elapsed_s": 1.14
+  },
+  {
+    "step": 82,
+    "pair": [
+      101,
+      101
+    ],
+    "new_id": 145,
+    "pair_count": 1416,
+    "total_tokens": 175636,
+    "compression": 2.5052,
+    "elapsed_s": 1.2
+  },
+  {
+    "step": 91,
+    "pair": [
+      99,
+      99
+    ],
+    "new_id": 154,
+    "pair_count": 971,
+    "total_tokens": 168744,
+    "compression": 2.6075,
+    "elapsed_s": 1.26
+  },
+  {
+    "step": 100,
+    "pair": [
+      72,
+      21
+    ],
+    "new_id": 163,
+    "pair_count": 781,
+    "total_tokens": 162501,
+    "compression": 2.7077,
+    "elapsed_s": 1.32
+  },
+  {
+    "step": 109,
+    "pair": [
+      85,
+      17
+    ],
+    "new_id": 172,
+    "pair_count": 677,
+    "total_tokens": 157292,
+    "compression": 2.7973,
+    "elapsed_s": 1.36
+  },
+  {
+    "step": 118,
+    "pair": [
+      87,
+      25
+    ],
+    "new_id": 181,
+    "pair_count": 600,
+    "total_tokens": 152652,
+    "compression": 2.8824,
+    "elapsed_s": 1.4
+  },
+  {
+    "step": 127,
+    "pair": [
+      140,
+      140
+    ],
+    "new_id": 190,
+    "pair_count": 544,
+    "total_tokens": 148336,
+    "compression": 2.9662,
+    "elapsed_s": 1.44
+  },
+  {
+    "step": 136,
+    "pair": [
+      123,
+      123
+    ],
+    "new_id": 199,
+    "pair_count": 482,
+    "total_tokens": 144724,
+    "compression": 3.0403,
+    "elapsed_s": 1.47
+  },
+  {
+    "step": 145,
+    "pair": [
+      75,
+      45
+    ],
+    "new_id": 208,
+    "pair_count": 433,
+    "total_tokens": 141680,
+    "compression": 3.1056,
+    "elapsed_s": 1.5
+  },
+  {
+    "step": 154,
+    "pair": [
+      136,
+      136
+    ],
+    "new_id": 217,
+    "pair_count": 398,
+    "total_tokens": 138531,
+    "compression": 3.1762,
+    "elapsed_s": 1.53
+  },
+  {
+    "step": 163,
+    "pair": [
+      148,
+      148
+    ],
+    "new_id": 226,
+    "pair_count": 363,
+    "total_tokens": 135528,
+    "compression": 3.2466,
+    "elapsed_s": 1.56
+  },
+  {
+    "step": 172,
+    "pair": [
+      93,
+      54
+    ],
+    "new_id": 235,
+    "pair_count": 337,
+    "total_tokens": 132772,
+    "compression": 3.314,
+    "elapsed_s": 1.58
+  },
+  {
+    "step": 181,
+    "pair": [
+      138,
+      138
+    ],
+    "new_id": 244,
+    "pair_count": 309,
+    "total_tokens": 130248,
+    "compression": 3.3782,
+    "elapsed_s": 1.61
+  },
+  {
+    "step": 190,
+    "pair": [
+      129,
+      25
+    ],
+    "new_id": 253,
+    "pair_count": 253,
+    "total_tokens": 127762,
+    "compression": 3.4439,
+    "elapsed_s": 1.66
+  },
+  {
+    "step": 192,
+    "pair": [
+      117,
+      43
+    ],
+    "new_id": 255,
+    "pair_count": 242,
+    "total_tokens": 127276,
+    "compression": 3.4571,
+    "elapsed_s": 1.67
+  }
+]

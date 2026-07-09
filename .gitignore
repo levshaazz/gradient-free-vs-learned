@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+# Environments
+.venv/
+venv/
+env/
+# Data (immutable / large — not redistributed)
+datasets/raw/
+results/cache/
+*.pkl
+*.npz
+*.edf
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+# OS / IDE / agent tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+.cline/
+.env
+.mcp*.json

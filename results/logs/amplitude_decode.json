@@ -1,0 +1,50 @@
+{
+  "per_dataset": [
+    {
+      "dataset": "mental_arithmetic",
+      "coding": "amplitude",
+      "amp_decode_kappa": -0.01333333333333333,
+      "tokenizer_kappa_mean": 0.22000000000000003
+    },
+    {
+      "dataset": "epfl_p300",
+      "coding": "amplitude",
+      "amp_decode_kappa": 0.028269103503676073,
+      "tokenizer_kappa_mean": 0.04520600000000001
+    },
+    {
+      "dataset": "sleep_edf",
+      "coding": "mixed",
+      "amp_decode_kappa": 0.3205603387564347,
+      "tokenizer_kappa_mean": 0.6843679999999999
+    },
+    {
+      "dataset": "bci_iv_2a",
+      "coding": "frequency",
+      "amp_decode_kappa": 0.1293724279835391,
+      "tokenizer_kappa_mean": 0.030088888888888887
+    },
+    {
+      "dataset": "physionet_mi",
+      "coding": "frequency",
+      "amp_decode_kappa": 0.026063219524767735,
+      "tokenizer_kappa_mean": 0.055604
+    },
+    {
+      "dataset": "ssvep_nakanishi",
+      "coding": "frequency",
+      "amp_decode_kappa": -0.006818181818181807,
+      "tokenizer_kappa_mean": 0.012575
+    }
+  ],
+  "correlations": {
+    "dataset_n": 6,
+    "dataset_pearson_r": 0.8284423531978053,
+    "dataset_spearman_rho": 0.2,
+    "fold_n": 42,
+    "fold_pearson_r": 0.6682848090214336,
+    "fold_pearson_p": 1.3241165255333824e-06,
+    "fold_spearman_rho": 0.4629412098107692,
+    "fold_spearman_p": 0.00202081098849644
+  }
+}

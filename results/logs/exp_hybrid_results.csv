@@ -1,0 +1,16 @@
+method,tokenizer,dataset,vocab_size,balanced_accuracy,kappa,elapsed_s
+bpe_only,BPE,sleep_edf,256,0.5814,0.6487,86.1
+psd_only,BPE,sleep_edf,256,0.7339,0.6966,4.2
+concat,BPE,sleep_edf,256,0.625,0.7115,81.7
+fusion_mlp,BPE,sleep_edf,256,0.6228,0.8026,43.8
+spectral_bpe,BPE,sleep_edf,256,0.55,0.4993,87.1
+bpe_only,BPE,bci_iv_2a,256,0.2448,-0.0069,59.8
+psd_only,BPE,bci_iv_2a,256,0.3941,0.1921,4.1
+concat,BPE,bci_iv_2a,256,0.2812,0.0417,58.8
+fusion_mlp,BPE,bci_iv_2a,256,0.2882,0.0509,23.7
+spectral_bpe,BPE,bci_iv_2a,256,0.2882,0.0509,87.7
+bpe_only,BPE,mental_arithmetic,256,0.6333,0.2667,13.2
+psd_only,BPE,mental_arithmetic,256,0.5889,0.1778,0.2
+concat,BPE,mental_arithmetic,256,0.5778,0.1556,13.3
+fusion_mlp,BPE,mental_arithmetic,256,0.6778,0.3556,12.6
+spectral_bpe,BPE,mental_arithmetic,256,0.3778,-0.2444,30.5

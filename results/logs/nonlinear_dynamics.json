@@ -1,0 +1,164 @@
+[
+  {
+    "dataset": "bci_iv_2a",
+    "paradigm": "Motor Imagery",
+    "coding": "frequency",
+    "kappa": 0.03,
+    "n_epochs": 400,
+    "means": {
+      "perm_entropy": 0.7064177540159707,
+      "sample_entropy": 0.7153325819850829,
+      "hjorth_mobility": 0.42613948408564545,
+      "hjorth_complexity": 1.2434924609512203,
+      "spectral_entropy": 0.7570389766872594,
+      "rqa_rr": 0.09975000000000002,
+      "rqa_det": 0.6516036967418546,
+      "rqa_lam": 0.6475971177944863
+    },
+    "stds": {
+      "perm_entropy": 0.019015490432380832,
+      "sample_entropy": 0.04716154796031667,
+      "hjorth_mobility": 0.04436196093949003,
+      "hjorth_complexity": 0.053888977327758866,
+      "spectral_entropy": 0.05524318440569956,
+      "rqa_rr": 1.3877787807814457e-17,
+      "rqa_det": 0.07695598520574543,
+      "rqa_lam": 0.06540195265870054
+    }
+  },
+  {
+    "dataset": "physionet_mi",
+    "paradigm": "Motor Imagery",
+    "coding": "frequency",
+    "kappa": 0.04,
+    "n_epochs": 400,
+    "means": {
+      "perm_entropy": 0.9034725859797251,
+      "sample_entropy": 1.1315655648448293,
+      "hjorth_mobility": 0.4375012180373329,
+      "hjorth_complexity": 2.880339570212359,
+      "spectral_entropy": 0.7167972768369757,
+      "rqa_rr": 0.09975000000000002,
+      "rqa_det": 0.4219555137844611,
+      "rqa_lam": 0.59162421679198
+    },
+    "stds": {
+      "perm_entropy": 0.025317184387225074,
+      "sample_entropy": 0.3587496513794563,
+      "hjorth_mobility": 0.15781271778071682,
+      "hjorth_complexity": 1.2152349487700183,
+      "spectral_entropy": 0.12547965778013773,
+      "rqa_rr": 1.3877787807814457e-17,
+      "rqa_det": 0.14002604775279456,
+      "rqa_lam": 0.13314168598037782
+    }
+  },
+  {
+    "dataset": "sleep_edf",
+    "paradigm": "Sleep",
+    "coding": "amplitude",
+    "kappa": 0.681,
+    "n_epochs": 200,
+    "means": {
+      "perm_entropy": 0.9525333688207596,
+      "sample_entropy": 1.2274348894692224,
+      "hjorth_mobility": 0.5810664737225137,
+      "hjorth_complexity": 3.364751420837938,
+      "spectral_entropy": 0.6674395789536679,
+      "rqa_rr": 0.09975000000000002,
+      "rqa_det": 0.4917280701754386,
+      "rqa_lam": 0.6373662280701755
+    },
+    "stds": {
+      "perm_entropy": 0.05062121178360085,
+      "sample_entropy": 0.5274910540853359,
+      "hjorth_mobility": 0.36143090289133384,
+      "hjorth_complexity": 1.978845326376037,
+      "spectral_entropy": 0.16684475488721598,
+      "rqa_rr": 1.3877787807814457e-17,
+      "rqa_det": 0.20534544804767538,
+      "rqa_lam": 0.18179517172830614
+    }
+  },
+  {
+    "dataset": "mental_arithmetic",
+    "paradigm": "Cognitive",
+    "coding": "amplitude",
+    "kappa": 0.3,
+    "n_epochs": 400,
+    "means": {
+      "perm_entropy": 0.592664179303142,
+      "sample_entropy": 0.4204417232048378,
+      "hjorth_mobility": 0.12735146307836637,
+      "hjorth_complexity": 2.4824986674753697,
+      "spectral_entropy": 0.7238403055725147,
+      "rqa_rr": 0.09975000000000002,
+      "rqa_det": 0.9525676691729322,
+      "rqa_lam": 0.9406965852130327
+    },
+    "stds": {
+      "perm_entropy": 0.029795886619182452,
+      "sample_entropy": 0.09554362331885369,
+      "hjorth_mobility": 0.041978692684067107,
+      "hjorth_complexity": 0.8867901049855309,
+      "spectral_entropy": 0.0912763162948286,
+      "rqa_rr": 1.3877787807814457e-17,
+      "rqa_det": 0.018290837697841945,
+      "rqa_lam": 0.026221195880935404
+    }
+  },
+  {
+    "dataset": "epfl_p300",
+    "paradigm": "P300",
+    "coding": "amplitude",
+    "kappa": 0.065,
+    "n_epochs": 400,
+    "means": {
+      "perm_entropy": 0.623273046214932,
+      "sample_entropy": 0.5262266831804951,
+      "hjorth_mobility": 0.20262735061051967,
+      "hjorth_complexity": 1.8198308776903702,
+      "spectral_entropy": 0.7788281775402099,
+      "rqa_rr": 0.09953066013672075,
+      "rqa_det": 0.9838262429523322,
+      "rqa_lam": 0.9633726294208098
+    },
+    "stds": {
+      "perm_entropy": 0.025630535461093486,
+      "sample_entropy": 0.07696893702107048,
+      "hjorth_mobility": 0.041775974325923504,
+      "hjorth_complexity": 0.33831025016637467,
+      "spectral_entropy": 0.10383712573540307,
+      "rqa_rr": 1.3877787807814457e-17,
+      "rqa_det": 0.0052219784955595825,
+      "rqa_lam": 0.012740508707535835
+    }
+  },
+  {
+    "dataset": "ssvep_nakanishi",
+    "paradigm": "SSVEP",
+    "coding": "frequency",
+    "kappa": 0.01,
+    "n_epochs": 400,
+    "means": {
+      "perm_entropy": 0.9747351222291911,
+      "sample_entropy": 1.2441043025680585,
+      "hjorth_mobility": 0.3768975610015877,
+      "hjorth_complexity": 6.0026718628840285,
+      "spectral_entropy": 0.7187966491139912,
+      "rqa_rr": 0.09975065624999999,
+      "rqa_det": 0.5196919724928183,
+      "rqa_lam": 0.6785965085483084
+    },
+    "stds": {
+      "perm_entropy": 0.017928504857413895,
+      "sample_entropy": 0.39293218501354693,
+      "hjorth_mobility": 0.17728619988368252,
+      "hjorth_complexity": 7.099667341720312,
+      "spectral_entropy": 0.12979043752559308,
+      "rqa_rr": 2.924672791526963e-06,
+      "rqa_det": 0.16317361545772366,
+      "rqa_lam": 0.1305760680077502
+    }
+  }
+]

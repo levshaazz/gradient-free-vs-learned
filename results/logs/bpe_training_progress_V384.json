@@ -1,0 +1,254 @@
+[
+  {
+    "step": 1,
+    "pair": [
+      4,
+      19
+    ],
+    "new_id": 64,
+    "pair_count": 1347,
+    "total_tokens": 5003653,
+    "compression": 1.0003,
+    "elapsed_s": 0.01
+  },
+  {
+    "step": 17,
+    "pair": [
+      50,
+      27
+    ],
+    "new_id": 80,
+    "pair_count": 1310,
+    "total_tokens": 4982519,
+    "compression": 1.0045,
+    "elapsed_s": 0.11
+  },
+  {
+    "step": 33,
+    "pair": [
+      18,
+      28
+    ],
+    "new_id": 96,
+    "pair_count": 1297,
+    "total_tokens": 4961704,
+    "compression": 1.0087,
+    "elapsed_s": 0.21
+  },
+  {
+    "step": 49,
+    "pair": [
+      41,
+      10
+    ],
+    "new_id": 112,
+    "pair_count": 1286,
+    "total_tokens": 4941049,
+    "compression": 1.0129,
+    "elapsed_s": 0.3
+  },
+  {
+    "step": 65,
+    "pair": [
+      13,
+      40
+    ],
+    "new_id": 128,
+    "pair_count": 1278,
+    "total_tokens": 4920538,
+    "compression": 1.0172,
+    "elapsed_s": 0.4
+  },
+  {
+    "step": 81,
+    "pair": [
+      54,
+      35
+    ],
+    "new_id": 144,
+    "pair_count": 1275,
+    "total_tokens": 4900112,
+    "compression": 1.0214,
+    "elapsed_s": 0.49
+  },
+  {
+    "step": 97,
+    "pair": [
+      47,
+      8
+    ],
+    "new_id": 160,
+    "pair_count": 1268,
+    "total_tokens": 4879773,
+    "compression": 1.0257,
+    "elapsed_s": 0.77
+  },
+  {
+    "step": 113,
+    "pair": [
+      61,
+      21
+    ],
+    "new_id": 176,
+    "pair_count": 1263,
+    "total_tokens": 4859527,
+    "compression": 1.0299,
+    "elapsed_s": 0.86
+  },
+  {
+    "step": 129,
+    "pair": [
+      22,
+      42
+    ],
+    "new_id": 192,
+    "pair_count": 1259,
+    "total_tokens": 4839348,
+    "compression": 1.0342,
+    "elapsed_s": 0.96
+  },
+  {
+    "step": 145,
+    "pair": [
+      23,
+      19
+    ],
+    "new_id": 208,
+    "pair_count": 1257,
+    "total_tokens": 4819220,
+    "compression": 1.0385,
+    "elapsed_s": 1.05
+  },
+  {
+    "step": 161,
+    "pair": [
+      18,
+      37
+    ],
+    "new_id": 224,
+    "pair_count": 1255,
+    "total_tokens": 4799122,
+    "compression": 1.0429,
+    "elapsed_s": 1.14
+  },
+  {
+    "step": 177,
+    "pair": [
+      59,
+      29
+    ],
+    "new_id": 240,
+    "pair_count": 1254,
+    "total_tokens": 4779052,
+    "compression": 1.0473,
+    "elapsed_s": 1.24
+  },
+  {
+    "step": 193,
+    "pair": [
+      50,
+      52
+    ],
+    "new_id": 256,
+    "pair_count": 1252,
+    "total_tokens": 4759010,
+    "compression": 1.0517,
+    "elapsed_s": 1.33
+  },
+  {
+    "step": 209,
+    "pair": [
+      47,
+      5
+    ],
+    "new_id": 272,
+    "pair_count": 1250,
+    "total_tokens": 4738998,
+    "compression": 1.0561,
+    "elapsed_s": 1.42
+  },
+  {
+    "step": 225,
+    "pair": [
+      43,
+      44
+    ],
+    "new_id": 288,
+    "pair_count": 1247,
+    "total_tokens": 4719019,
+    "compression": 1.0606,
+    "elapsed_s": 1.51
+  },
+  {
+    "step": 241,
+    "pair": [
+      36,
+      7
+    ],
+    "new_id": 304,
+    "pair_count": 1245,
+    "total_tokens": 4699084,
+    "compression": 1.0651,
+    "elapsed_s": 1.8
+  },
+  {
+    "step": 257,
+    "pair": [
+      61,
+      5
+    ],
+    "new_id": 320,
+    "pair_count": 1244,
+    "total_tokens": 4679176,
+    "compression": 1.0696,
+    "elapsed_s": 1.9
+  },
+  {
+    "step": 273,
+    "pair": [
+      9,
+      37
+    ],
+    "new_id": 336,
+    "pair_count": 1242,
+    "total_tokens": 4659291,
+    "compression": 1.0742,
+    "elapsed_s": 1.99
+  },
+  {
+    "step": 289,
+    "pair": [
+      43,
+      37
+    ],
+    "new_id": 352,
+    "pair_count": 1241,
+    "total_tokens": 4639426,
+    "compression": 1.0788,
+    "elapsed_s": 2.08
+  },
+  {
+    "step": 305,
+    "pair": [
+      3,
+      27
+    ],
+    "new_id": 368,
+    "pair_count": 1239,
+    "total_tokens": 4619582,
+    "compression": 1.0834,
+    "elapsed_s": 2.18
+  },
+  {
+    "step": 320,
+    "pair": [
+      36,
+      42
+    ],
+    "new_id": 383,
+    "pair_count": 1238,
+    "total_tokens": 4601005,
+    "compression": 1.0878,
+    "elapsed_s": 2.26
+  }
+]

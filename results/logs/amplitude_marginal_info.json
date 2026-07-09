@@ -1,0 +1,63 @@
+{
+  "per_dataset": [
+    {
+      "dataset": "mental_arithmetic",
+      "coding": "amplitude",
+      "ami": 0.00014795553965246382,
+      "ami_fold_mean": 0.00040172881606310794,
+      "n_folds": 5
+    },
+    {
+      "dataset": "epfl_p300",
+      "coding": "amplitude",
+      "ami": 0.00026018731898128886,
+      "ami_fold_mean": 0.000559412052271647,
+      "n_folds": 10
+    },
+    {
+      "dataset": "sleep_edf",
+      "coding": "mixed",
+      "ami": 0.0011034341408172918,
+      "ami_fold_mean": 0.0012893080958869094,
+      "n_folds": 5
+    },
+    {
+      "dataset": "bci_iv_2a",
+      "coding": "frequency",
+      "ami": 9.459375457254805e-06,
+      "ami_fold_mean": 4.62210302028498e-05,
+      "n_folds": 9
+    },
+    {
+      "dataset": "physionet_mi",
+      "coding": "frequency",
+      "ami": 8.736784501196091e-05,
+      "ami_fold_mean": 0.00029144128428049794,
+      "n_folds": 5
+    },
+    {
+      "dataset": "ssvep_nakanishi",
+      "coding": "frequency",
+      "ami": 0.00036811351600857234,
+      "ami_fold_mean": 0.0032576922260363367,
+      "n_folds": 8
+    }
+  ],
+  "mean_fold_kappa": {
+    "mental_arithmetic": 0.22000000000000003,
+    "epfl_p300": 0.04520600000000001,
+    "sleep_edf": 0.6843679999999999,
+    "bci_iv_2a": 0.030088888888888887,
+    "physionet_mi": 0.055604,
+    "ssvep_nakanishi": 0.012575
+  },
+  "correlations": {
+    "dataset_pearson_r": 0.8902411933678219,
+    "dataset_spearman_rho": 0.2571428571428572,
+    "fold_n": 42,
+    "fold_pearson_r": 0.016963195771369653,
+    "fold_pearson_p": 0.915087287103001,
+    "fold_spearman_rho": 0.1725143829511385,
+    "fold_spearman_p": 0.27461471485735
+  }
+}
