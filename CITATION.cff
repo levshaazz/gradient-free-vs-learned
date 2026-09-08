@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper."
-title: "Symbolic Dynamics of EEG Signals: An Amplitude–Frequency Dichotomy Across Six EEG Datasets"
+title: "A comparison of gradient-free and learned tokenizers for EEG signal classification"
 authors:
   - family-names: Nasybullin
     given-names: Albert A.
@@ -9,5 +9,6 @@ authors:
     given-names: Alexei V.
     orcid: "https://orcid.org/0000-0001-5121-6045"
 year: 2026
-journal: "Russian Journal of Nonlinear Dynamics"
-# doi: filled once the editors assign it (Online First)
+journal: "Proceedings of the Southwest State University. Series: Computer Science, Computer Engineering"
+repository-code: "https://github.com/levshaazz/gradient-free-vs-learned"
+# doi: filled once the editors assign it

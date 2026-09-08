@@ -1,4 +1,4 @@
-# Contributing to eeg-tokenizer-benchmark
+# Contributing to gradient-free-vs-learned
 
 Thank you for your interest in contributing to this project.
 

@@ -1,7 +1,7 @@
 <div align="center">
 
-# Symbolic Dynamics of EEG Signals
-### An Amplitude–Frequency Dichotomy Across Six EEG Datasets
+# Gradient-free vs learned tokenizers for EEG
+### An amplitude–frequency dichotomy across six EEG datasets
 
 <p>
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg">
