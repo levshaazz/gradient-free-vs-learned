@@ -42,9 +42,8 @@ def bootstrap_paired_test(a: np.ndarray, b: np.ndarray,
                           n_boot: int = N_BOOTSTRAP,
                           seed: int = 42) -> float:
     """
-    Bootstrap paired difference test.
-
-    Returns p-value for H0: mean(a) == mean(b).
+    Legacy two-sample label permutation on equal-length configuration arrays.
+    The historical function name is retained for existing callers.
     """
     rng = np.random.RandomState(seed)
     n = min(len(a), len(b))
@@ -70,8 +69,8 @@ def analyze_results(csv_path: Optional[Path] = None,
     """
     Analyze tokenizer comparison results with bootstrap CIs.
 
-    Reads the CSV, computes per-(tokenizer, dataset) summary statistics
-    across seeds, and adds 95% bootstrap CIs.
+    Average archived configurations within each tokenizer and dataset.
+    The descriptive intervals resample configuration rows.
 
     Returns a DataFrame and optionally saves to output_path.
     """
@@ -93,7 +92,8 @@ def analyze_results(csv_path: Optional[Path] = None,
 
     rows = []
     for (tok, ds), grp in df.groupby(["tokenizer", "dataset"]):
-        row = {"tokenizer": tok, "dataset": ds, "n_seeds": len(grp)}
+        row = {"tokenizer": tok, "dataset": ds, "n_seeds": grp["seed"].nunique(),
+               "n_configurations": len(grp)}
 
         for metric_col, label in metrics.items():
             if metric_col not in grp.columns:
@@ -111,6 +111,9 @@ def analyze_results(csv_path: Optional[Path] = None,
         rf_k = row.get("rf_kappa_mean", -1)
         row["best_kappa"] = max(lr_k, rf_k)
         row["best_classifier"] = "RF" if rf_k > lr_k else "LR"
+        if tok == "EEGNet":
+            # The archive repeats the neural classifier's scores in both fields.
+            row["best_classifier"] = "neural_head"
 
         rows.append(row)
 
@@ -125,7 +128,7 @@ def analyze_results(csv_path: Optional[Path] = None,
 def pairwise_significance(csv_path: Optional[Path] = None,
                           metric: str = "lr_kappa") -> pd.DataFrame:
     """
-    Pairwise bootstrap significance tests between tokenizers within each dataset.
+    Legacy exploratory configuration-level comparisons within each dataset.
 
     Returns DataFrame with columns: dataset, tok_a, tok_b, diff, p_value.
     """
@@ -195,38 +198,24 @@ def compute_rank_matrix(csv_path: Optional[Path] = None,
         csv_path = LOGS_DIR / "tokenizer_comparison_results.csv"
     df = pd.read_csv(csv_path)
 
-    # Average across seeds
-    avg = df.groupby(["tokenizer", "dataset"])[metric].mean().reset_index()
-
-    datasets = sorted(avg["dataset"].unique())
-    tokenizers = sorted(avg["tokenizer"].unique())
-
-    n_ds = len(datasets)
-    n_tok = len(tokenizers)
-    rank_matrix = np.full((n_ds, n_tok), np.nan)
-
-    for di, ds in enumerate(datasets):
-        ds_vals = []
-        for ti, tok in enumerate(tokenizers):
-            row = avg[(avg["dataset"] == ds) & (avg["tokenizer"] == tok)]
-            if len(row) > 0:
-                ds_vals.append((ti, row[metric].values[0]))
-            else:
-                ds_vals.append((ti, -999))
-        # Rank descending (1 = best)
-        sorted_vals = sorted(ds_vals, key=lambda x: -x[1])
-        for rank, (ti, _) in enumerate(sorted_vals):
-            rank_matrix[di, ti] = rank + 1
-
-    return rank_matrix, tokenizers, datasets
+    # One block per dataset. Average over vocabulary, seed and histogram
+    # transform. For EEGNet, lr_kappa stores its own classifier's score.
+    if not np.isfinite(df[metric]).all():
+        raise ValueError(f"Expected finite scores in {metric}")
+    scores = df.groupby(["dataset", "tokenizer"])[metric].mean().unstack()
+    complete = scores.dropna(axis="columns")
+    ranks = complete.rank(axis="columns", ascending=False, method="average")
+    return ranks.to_numpy(), ranks.columns.tolist(), ranks.index.tolist()
 
 
 def friedman_test(rank_matrix: np.ndarray) -> tuple[float, float]:
     """Friedman omnibus test. Returns (chi2, p_value)."""
     from scipy import stats
     n_ds, n_tok = rank_matrix.shape
-    if n_ds < 2 or n_tok < 2:
-        return 0.0, 1.0
+    if n_ds < 2 or n_tok < 3:
+        raise ValueError("Friedman test requires at least two datasets and three complete methods")
+    if np.all(rank_matrix == rank_matrix[:, :1]):
+        raise ValueError("Friedman test is undefined when all methods tie in every dataset")
     # scipy expects each column = one treatment
     stat, p = stats.friedmanchisquare(*[rank_matrix[:, j] for j in range(n_tok)])
     return float(stat), float(p)
@@ -393,7 +382,7 @@ def bayesian_signed_rank(a: np.ndarray, b: np.ndarray,
 # ─── Run full statistical analysis ──────────────────────────────────────────
 
 def run_full_statistical_analysis(csv_path: Optional[Path] = None) -> dict:
-    """Run all statistical tests and generate CD diagram."""
+    """Run statistical tests and generate a post-hoc diagram for a significant omnibus test."""
     import json
 
     if csv_path is None:
@@ -402,7 +391,7 @@ def run_full_statistical_analysis(csv_path: Optional[Path] = None) -> dict:
     results = {}
 
     # 1. Summary with CIs
-    summary = analyze_results(csv_path)
+    analyze_results(csv_path)
     results["summary_saved"] = True
 
     # 2. Pairwise significance
@@ -410,6 +399,10 @@ def run_full_statistical_analysis(csv_path: Optional[Path] = None) -> dict:
     if len(pw) > 0:
         pw.to_csv(LOGS_DIR / "pairwise_significance.csv", index=False)
         results["n_significant_pairs"] = int(pw["significant"].sum())
+        results["pairwise_scope"] = (
+            "Legacy exploratory configuration-row permutations at unadjusted p < 0.05. "
+            "The tests use equally long prefixes and do not pair subjects."
+        )
 
     # 3. Friedman + Nemenyi
     rank_matrix, tok_names, ds_names = compute_rank_matrix(csv_path)
@@ -417,6 +410,13 @@ def run_full_statistical_analysis(csv_path: Optional[Path] = None) -> dict:
                             for i, name in enumerate(tok_names)}
 
     chi2, p = friedman_test(rank_matrix)
+    results["friedman_metric"] = "lr_kappa"
+    results["friedman_aggregation"] = (
+        "Mean over archived configurations per dataset and method; EEGNet uses "
+        "its native classifier. Rank complete methods within datasets with average ties."
+    )
+    results["friedman_datasets"] = ds_names
+    results["friedman_df"] = len(tok_names) - 1
     results["friedman_chi2"] = round(chi2, 4)
     results["friedman_p"] = round(p, 6)
 
@@ -427,9 +427,11 @@ def run_full_statistical_analysis(csv_path: Optional[Path] = None) -> dict:
 
     # CD diagram
     from .config import PLOTS_DIR
-    cd_path = PLOTS_DIR / "fig6_critical_difference.png"
-    plot_critical_difference(rank_matrix, tok_names, cd, save_path=cd_path)
-    results["cd_diagram_saved"] = str(cd_path)
+    results["cd_diagram_saved"] = None
+    if p < 0.05:
+        cd_path = PLOTS_DIR / "fig6_critical_difference.png"
+        plot_critical_difference(rank_matrix, tok_names, cd, save_path=cd_path)
+        results["cd_diagram_saved"] = cd_path.name
 
     # 4. Effect sizes for top comparison
     logger.info(f"Friedman chi2={chi2:.2f}, p={p:.4f}, CD={cd:.2f}")

@@ -9,16 +9,13 @@ Thank you for your interest in contributing to this project.
    ```bash
    pip install -e ".[all]"          # or: uv pip install -r requirements.txt
    ```
-3. **Run** the quick smoke test to verify your setup (3 subjects, `V=256`, 1 seed):
+3. **Check** the released results from the repository root:
    ```bash
-   python -m eeg_tokenizers.run_all --quick
+   python revision/check_followups.py
+   python revision/friedman/recalculate.py results/logs/tokenizer_comparison_results.csv --check --sleep
    ```
-4. **Check** that the committed numbers still reproduce from the logs:
-   ```bash
-   python -m eeg_tokenizers.verify_claims_rjnd
-   ```
-5. **Make** your changes — keep commits focused and descriptive.
-6. **Submit** a pull request with a clear description of what you changed and why.
+4. **Make** your changes and keep commits focused.
+5. **Submit** a pull request explaining what you changed and why.
 
 ## Reporting issues
 
@@ -59,6 +56,6 @@ New experiments follow the pattern in `eeg_tokenizers/exp_*.py`
 
 ## Reproducibility
 
-Every numeric claim in the paper is re-derived from the committed logs in `results/logs/`
-by `eeg_tokenizers/verify_claims_rjnd.py`. If a change alters any reported number, the
-verifier must still pass — update the logs, not the manuscript text.
+See the [analysis instructions](revision/README.md) for the released tables, counts and intervals.
+The [earlier snapshot](https://github.com/levshaazz/gradient-free-vs-learned/tree/4d17aa63d0b1a4a0f385eff7a7c2d7a4bfad7d02) includes the original logs and their version-specific verifier.
+Save results from new experiments separately so the published checks can be rerun.

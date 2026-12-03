@@ -431,12 +431,12 @@ def load_mental_arithmetic(subjects: list[int] | None = None):
     }
 
 
-# ─── EPFL P300 ────────────────────────────────────────────────────────────────
+# ─── BNCI2014-009 P300 ────────────────────────────────────────────────────────
 
 def _load_epfl_p300_subject(subj: int, dataset, paradigm) -> tuple[int, dict | None]:
-    """Load a single EPFL P300 subject and encode string labels to integers."""
+    """Load a single BNCI2014-009 subject and encode the P300 labels."""
     try:
-        logger.info(f"Loading EPFL P300 subject {subj}")
+        logger.info(f"Loading BNCI2014-009 subject {subj}")
         X, y, meta = paradigm.get_data(dataset=dataset, subjects=[subj])
         # MOABB P300 paradigm returns string labels: "Target" / "NonTarget".
         # Encode to integers: NonTarget=0, Target=1 (sorted order).
@@ -444,18 +444,18 @@ def _load_epfl_p300_subject(subj: int, dataset, paradigm) -> tuple[int, dict | N
         label_map = {c: i for i, c in enumerate(classes)}
         y_int = np.array([label_map[c] for c in y], dtype=np.int64)
         return subj, {
-            "epochs": X, "labels": y_int, "sfreq": 2048.0,
+            "epochs": X, "labels": y_int, "sfreq": float(DATASET_INFO["epfl_p300"]["sfreq"]),
             "meta": meta, "class_names": classes,
         }
     except Exception as e:
-        logger.warning(f"EPFL P300 subject {subj} failed: {e}")
+        logger.warning(f"BNCI2014-009 subject {subj} failed: {e}")
         return subj, None
 
 
 @timed("data_loading")
 def load_epfl_p300(subjects: list[int] | None = None):
     """
-    Load EPFL P300 dataset via MOABB (BNCI2014-009). Parallelised across subjects.
+    Load BNCI2014-009 via MOABB under the historical epfl_p300 key.
 
     Parameters
     ----------
@@ -604,6 +604,7 @@ def load_dataset(name: str, subjects: list[int] | None = None,
     # Version suffix: bump when loader behaviour changes (forces disk cache rebuild).
     _CACHE_VERSIONS: dict[str, str] = {
         "mental_arithmetic": "_b1",  # b1 = class-balanced (2026-03-03)
+        "epfl_p300": "_sf256",  # Earlier caches stored a 2048 Hz sampling-rate label.
     }
     _ver = _CACHE_VERSIONS.get(name, "")
     cache_key = f"{name}_s{_subj_tag}_m{max_subjects}{_ver}"

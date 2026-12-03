@@ -1,6 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite the paper."
-title: "A comparison of gradient-free and learned tokenizers for EEG signal classification"
+message: "Please cite this software when using the benchmark. The related manuscript is listed below."
+type: software
+title: "EEG tokenizer benchmark"
+version: "1.0.0"
+license: MIT
 authors:
   - family-names: Nasybullin
     given-names: Albert A.
@@ -8,7 +11,14 @@ authors:
   - family-names: Kornaev
     given-names: Alexei V.
     orcid: "https://orcid.org/0000-0001-5121-6045"
-year: 2026
-journal: "Proceedings of the Southwest State University. Series: Computer Science, Computer Engineering"
 repository-code: "https://github.com/levshaazz/gradient-free-vs-learned"
-# doi: filled once the editors assign it
+references:
+  - type: unpublished
+    title: "Gradient-free and learned tokenizers for EEG signal classification: a systematic comparison across six EEG datasets"
+    authors:
+      - family-names: Nasybullin
+        given-names: Albert A.
+        orcid: "https://orcid.org/0009-0000-7265-4378"
+      - family-names: Kornaev
+        given-names: Alexei V.
+        orcid: "https://orcid.org/0000-0001-5121-6045"

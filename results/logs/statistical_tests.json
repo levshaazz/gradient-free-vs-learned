@@ -1,17 +1,28 @@
 {
   "summary_saved": true,
   "n_significant_pairs": 82,
+  "pairwise_scope": "Legacy exploratory configuration-row permutations at unadjusted p < 0.05. The tests use equally long prefixes and do not pair subjects.",
   "avg_ranks": {
-    "BPE": 3.83,
-    "EEGNet": 2.0,
-    "PSD": 4.0,
-    "SSVEP_FFT": 6.0,
-    "Unigram": 3.67,
-    "VQ-VAE": 3.83,
-    "WordPiece": 4.67
+    "BPE": 3.67,
+    "EEGNet": 1.83,
+    "PSD": 3.83,
+    "Unigram": 3.5,
+    "VQ-VAE": 3.67,
+    "WordPiece": 4.5
   },
-  "friedman_chi2": 11.0714,
-  "friedman_p": 0.086194,
-  "nemenyi_cd": 3.678,
-  "cd_diagram_saved": "C:\\Users\\user\\Desktop\\Science\\BPE-EEG\\BPE-EEG\\Gradient-Free-vs-Learned\\results\\plots\\fig6_critical_difference.png"
+  "friedman_metric": "lr_kappa",
+  "friedman_aggregation": "Mean over archived configurations per dataset and method; EEGNet uses its native classifier. Rank complete methods within datasets with average ties.",
+  "friedman_datasets": [
+    "bci_iv_2a",
+    "epfl_p300",
+    "mental_arithmetic",
+    "physionet_mi",
+    "sleep_edf",
+    "ssvep_nakanishi"
+  ],
+  "friedman_df": 5,
+  "friedman_chi2": 6.7619,
+  "friedman_p": 0.238958,
+  "nemenyi_cd": 3.078,
+  "cd_diagram_saved": null
 }

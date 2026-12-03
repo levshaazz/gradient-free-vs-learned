@@ -72,8 +72,8 @@ DATASET_INFO = {
     "epfl_p300": {
         "paradigm": "P300",
         "n_classes": 2,
-        "n_channels": 16,   # BNCI2014_009 (Hoffmann) — 16 ch after MOABB selection
-        "sfreq": 2048,
+        "n_channels": 16,   # BNCI2014-009, stored under the historical epfl_p300 key
+        "sfreq": 256,
         "n_subjects": 10,   # 10 subjects (not 8); loader uses subjects 1-10
         "task": "P300-detection",
         "cv_strategy": "LOSO",
