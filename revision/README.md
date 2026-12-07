@@ -39,3 +39,7 @@ For all six datasets, the subject-disjoint follow-up reports participant and tri
 The Friedman test uses six datasets as blocks. Within each dataset it ranks each tokenizer’s mean LR κ over three vocabulary sizes, five seeds and two histogram transformations. PSD uses LR and EEGNet uses its neural head. Both baselines have two identical transformation entries per seed. FFT was evaluated only on SSVEP. The six-method test gives χ²(5) = 6.7619 and asymptotic *p* = 0.23896. The `--sleep` option also prints Sleep-EDF raw VQ-VAE RF scores by vocabulary size and paired log-minus-raw effects for BPE and Unigram. [Score matrix](friedman/score_matrix.csv) · [Calculation](friedman/recalculate.py)
 
 The historical score file includes the verified PSD entries for BNCI2014-009 at 256 Hz (historical key `epfl_p300`) for five seeds under both transformation labels. The ten corresponding rows in commit `4d17aa6` differ from this release. The worked Friedman calculation uses the corrected scores. [Corrected benchmark](../results/logs/tokenizer_comparison_results.csv) · [Previous snapshot](https://github.com/levshaazz/gradient-free-vs-learned/blob/4d17aa63d0b1a4a0f385eff7a7c2d7a4bfad7d02/results/logs/tokenizer_comparison_results.csv)
+
+## BPE implementation check
+
+The [paired Sleep-EDF replay](bpe_control/) compares the two BPE trainers in one held-out group with the same training inputs and classifier.
