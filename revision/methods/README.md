@@ -28,3 +28,7 @@ python -m revision.methods.ssvep --data-dir /path/to/12JFPM_SSVEP/data --fold 0 
 ```
 
 The repository contains aggregate results, the SSVEP fitting procedure and the MI pooling step. Obtain raw EEG from the providers. Fitted model checkpoints and MI token streams are outside this release.
+
+## Subject-disjoint tokenizer source
+
+The [training-source snapshot](subject_disjoint/) contains the BPE and VQ-VAE implementations for the subject-disjoint experiment, their dependencies and verified SHA-256 values.
